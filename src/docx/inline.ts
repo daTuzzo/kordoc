@@ -456,8 +456,8 @@ function collectItems(
         // 주소에 조각이 없을 때만 잇는다
         if (anchor && !raw.includes("#")) raw = `${raw}#${anchor}`
       } else if (anchor) raw = `#${anchor}`
-      // 필드 표시 구간 안이면 평문으로 합류(중첩 링크 방지), 아니면 인라인 링크
-      if (fieldActive && fieldStage === "display") fieldDisplay += t
+      // 링크 필드의 표시 구간 안이면 평문으로 합류(중첩 링크 방지), 아니면 인라인 링크. 자동 목차의 첫 항목은 TOC 필드의 표시 구간에 든다
+      if (fieldActive && fieldStage === "display") fieldDisplay += fieldUrlFromInstr(fieldInstr) ? t : makeLink(t, raw)
       else parts.push(makeLink(t, raw))
       continue
     }

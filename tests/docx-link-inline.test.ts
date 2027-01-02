@@ -52,4 +52,11 @@ describe("DOCX 링크·단순 필드 안 인라인", () => {
     assert.equal(await line(link(R("가 ") + field('HYPERLINK "https://example.com/"', R("나")))), "[가 나](#a)")
     assert.equal(await line(link(R("가") + `<w:del w:id="1" w:author="a">${R("지움")}</w:del>`)), "[가](#a)")
   })
+
+  it("자동 목차의 첫 항목과 조건 필드 안 링크는 주소를 잃지 않는다", async () => {
+    const toc = '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+    assert.equal(await line(toc + link(R("1. 서론 ") + field("PAGEREF a \\h", R("3")))), "[1. 서론 3](#a)")
+    assert.equal(await line(field('IF 1 = 1 "a" "b"', R("안내: ") + link(R("자세히")))), "안내: [자세히](#a)")
+    assert.equal(await line(field('HYPERLINK "https://example.com/"', R("가 ") + link(R("나")))), "[가 나](https://example.com/)")
+  })
 })
